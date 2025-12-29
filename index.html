@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Atul's Marriage Bio Data</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      display: flex;
+      background: linear-gradient(to right, #f0f4ff, #ffffff);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    aside {
+      width: 250px;
+      background-color: #e8efff;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    }
+
+    aside h2 {
+      font-size: 1.2rem;
+      color: #4b6cb7;
+      margin-bottom: 15px;
+    }
+
+    aside a {
+      display: block;
+      margin: 10px 0;
+      color: inherit;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    aside a:hover {
+      background-color: #d0dbf3;
+    }
+
+    main {
+      flex: 1;
+      padding: 30px;
+    }
+
+    header {
+      background: #4b6cb7;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+
+    section {
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease-in-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      color: #4b6cb7;
+      margin-bottom: 10px;
+      border-left: 4px solid #4b6cb7;
+      padding-left: 10px;
+    }
+
+    .image-gallery {
+      display: flex;
+      overflow-x: auto;
+      gap: 15px;
+    }
+
+    .image-gallery img {
+      border-radius: 10px;
+      height: 300px;
+      object-fit: cover;
+      border: 2px solid #d2e1f4;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .image-gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .info-card {
+      background: white;
+      border-left: 5px solid #a2bff0;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+    }
+
+    #downloadBtn, #topBtn {
+      position: fixed;
+      right: 30px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    #downloadBtn {
+      bottom: 30px;
+      background-color: #4b6cb7;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #topBtn {
+      bottom: 80px;
+      background-color: #a2bff0;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    #topBtn:hover {
+      background-color: #4b6cb7;
+    }
+
+    #lightbox {
+      position: fixed;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0,0,0,0.8);
+      z-index: 9999;
+      flex-direction: column;
+    }
+
+    #lightbox img {
+      max-height: 80%;
+      max-width: 80%;
+      border: 4px solid #fff;
+      border-radius: 10px;
+    }
+
+    #lightbox button {
+      background: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    #lightbox a {
+      color: white;
+      background: #4b6cb7;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media screen and (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      aside {
+        width: 100%;
+        height: auto;
+        position: static;
+        box-shadow: none;
+      }
+
+      .image-gallery img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lightbox viewer -->
+  <div id="lightbox">
+    <button onclick="closeLightbox()">❌ Close</button>
+    <img id="lightbox-img" src="" alt="Large Preview" />
+    <a id="download-link" href="" download target="_blank">⬇️ Download Image</a>
+  </div>
+
+  <!-- Sidebar Navigation -->
+  <aside>
+    <h2>Sections</h2>
+    <a href="#welcome">🙏 Welcome</a>
+    <a href="#images">🖼️ My Images</a>
+    <a href="#basic">📌 Basic Details</a>
+    <a href="#about">🙋‍♂️ About Me</a>
+    <a href="#education">🎓 Education & Career</a>
+    <a href="#family">👨‍👩‍👧 Family Background</a>
+    <a href="#hobbies">🌟 Hobbies & Strengths</a>
+    <a href="#astro">🪐 Kundli & Astro</a>
+    <a href="#contact">📞 Contact Info</a>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Atul Kumar Prajapathi</h1>
+      <p>Software Engineer | Bangalore | Originally from Gorakhpur</p>
+    </header>
+
+    <!-- Welcome -->
+    <section id="welcome">
+      <div class="info-card" style="text-align: center; background: #f3f8ff;">
+        <h2 style="border: none; color: #3b5998;">🙏 Welcome</h2>
+        <p style="font-size: 1.1rem;">Thank you for visiting my marriage profile! I'm truly excited to connect with someone who values respect, joy, and lifelong companionship. Take a look around — feel free to reach out if something resonates with you 😊</p>
+      </div>
+    </section>
+
+    <!-- Images -->
+    <section id="images">
+      <h2>🖼️ My Images</h2>
+      <div class="image-gallery">
+        <img src="https://i.postimg.cc/MHgGgH08/image1.jpg" alt="Atul Pic 1">
+        <img src="https://i.postimg.cc/DfNmSj9Y/image3.jpg" alt="Atul Pic 2">
+        <img src="https://i.postimg.cc/GhstGPr3/Whats-App-Image-2025-06-21-at-23-13-52.jpg" alt="Atul Pic 3">
+      </div>
+    </section>
+
+    <!-- Basic Details -->
+    <section id="basic">
+      <h2>📌 Basic Details</h2>
+      <div class="info-card">
+        <p><strong>Date of Birth:</strong> 29 September 1998</p>
+        <p><strong>Height:</strong> 5'10" (1.78 m)</p>
+        <p><strong>Religion / Caste:</strong> Hindu / Kumhar</p>
+        <p><strong>Mother Tongue:</strong> Hindi</p>
+        <p><strong>Current Location:</strong> Bangalore</p>
+        <p><strong>Marital Status:</strong> Never Married</p>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about">
+      <h2>🙋‍♂️ About Me</h2>
+      <div class="info-card">
+        <p>Hello, I'm Atul - a software professional, currently based in Bangalore. Originally from Gorakhpur, Uttar Pradesh, I live here with my family and enjoy a balanced lifestyle rooted in strong values and modern thinking. I'm an analytical and practical person who enjoys traveling, and learning new things. I believe in simplicity, mutual respect, and building a life based on trust, understanding, and companionship.</p>
+      </div>
+    </section>
+
+    <!-- Education & Career -->
+    <section id="education">
+      <h2>🎓 Education & Career</h2>
+      <div class="info-card">
+        <p><strong>Education:</strong> BE in Civil Engineering (2017 - 2021) from Don Bosco Institute of Technology</p>
+        <p><strong>Career:</strong> Software Engineer</p>
+      </div>
+    </section>
+
+    <!-- Family -->
+    <section id="family">
+      <h2>👨‍👩‍👧 Family Background</h2>
+      <div class="info-card">
+        <p>We are an upper middle-class nuclear family from Gorakhpur, Uttar Pradesh. Currently living in Bangalore. We are a close-knit and respectful family with a blend of traditional values and modern outlook.</p>
+        <p><strong>Father:</strong> Mahendra Pratap Prajapathi (Manager at Jindal Aluminium Ltd.)</p>
+        <p><strong>Mother:</strong> Basanti Devi (Homemaker)</p>
+        <p><strong>Sister:</strong> Pooja Kumari (Working at Ernst & Young - EY)</p>
+      </div>
+    </section>
+
+    <!-- Hobbies -->
+    <section id="hobbies">
+      <h2>🌟 Hobbies & Strengths</h2>
+      <div class="info-card">
+        <p><strong>Hobbies:</strong> Music, Sports, Traveling, Cooking, Exploring new places</p>
+        <p><strong>Traits:</strong> Honest, Independent, Hardworking, Creative</p>
+      </div>
+    </section>
+
+    <!-- Kundli -->
+    <section id="astro">
+      <h2>🪐 Kundli & Astro</h2>
+      <div class="info-card">
+        <p><strong>Time of Birth:</strong> 29 September 1998</p>
+        <p><strong>Manglik:</strong> Non-Manglik</p>
+      </div>
+    </section>
+
+    <!-- Contact Info -->
+    <section id="contact">
+      <h2>📞 Contact Info</h2>
+      <div class="info-card">
+        <p><strong>Permanent Address:</strong> Rajaura Khurd, Maharajganj, Gorakhpur Division, UP - 273310</p>
+        <p><strong>Current Address:</strong> Staff colony, Jindal Aluminium Ltd., Tumkur Road, Bangalore - 560073</p>
+        <p><strong>Father’s Contact:</strong> 9880437054</p>
+        <p><strong>My Contact:</strong> 8971842273</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Buttons -->
+  <button id="topBtn" onclick="scrollToTop()">⬆️ Back to Top</button>
+  <button id="downloadBtn" onclick="window.print()">⬇️ Download PDF</button>
+
+  <!-- JavaScript -->
+  <script>
+    // Scroll animation
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.1 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+
+    // Scroll to top
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const downloadLink = document.getElementById("download-link");
+
+    document.querySelectorAll('.image-gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        downloadLink.href = img.src;
+        lightbox.style.display = 'flex';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
